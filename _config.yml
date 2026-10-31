@@ -1,10 +1,10 @@
 # --- Site -------------------------------------------------------------------
 title: "Jarrid Rector-Brooks"
-tagline: "generative modeling · artificial intelligence"
+tagline: "generative models · probabilistic inference · AI for science"
 description: >-
-  PhD student at Mila and the Université de Montréal working on computationally
-  efficient generative models, the sampling problem, and the de novo design of
-  molecular structures.
+  PhD student at Mila and the Université de Montréal developing algorithms for
+  training, adapting, and sampling from generative models, with experimentally
+  validated applications in protein and molecular design.
 url: "https://jarridrb.github.io"
 baseurl: ""
 lang: "en-US"

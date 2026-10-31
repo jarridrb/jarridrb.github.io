@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /
-description: "Jarrid Rector-Brooks — PhD student at Mila / Université de Montréal working on generative models, sampling, and de novo molecular design."
+description: "Jarrid Rector-Brooks develops algorithms for training, adapting, and sampling from generative models, with experimentally validated applications in protein and molecular design. PhD student at Mila / Université de Montréal and visiting researcher at Caltech."
 ---
 
 <!-- ============================ HERO ============================ -->
@@ -26,10 +26,14 @@ description: "Jarrid Rector-Brooks — PhD student at Mila / Université de Mont
         <a href="https://www.caltech.edu/">Caltech</a>.
       </p>
       <p class="hero__bio">
-        My research is on generative models — efficient algorithms to train and perform inference with them, 
-        methods to steer them, and the sampling problems underlying both — across discrete and continuous spaces, 
-        oftentimes aimed at designing proteins and other molecular structures. I co-founded
-        <a href="https://www.dreamfold.ai/">Dreamfold</a> during my PhD, and previously studied computer science at the
+        I work on algorithms for training, adapting, and sampling from generative models in both discrete
+        and continuous spaces — especially RL post-training viewed as probabilistic inference. Much of my work
+        applies these methods to protein and molecular design, with designs tested in the lab.
+      </p>
+      <p class="hero__bio">
+        During my PhD I co-founded <a href="https://www.dreamfold.ai/">Dreamfold</a>, a drug discovery startup,
+        where as Chief Scientific Officer I directed design research and experimental campaigns. I also
+        co-founded the GEM workshop on biomolecular design. I studied computer science at the
         <a href="https://umich.edu/">University of Michigan</a> during undergrad.
       </p>
       <p class="hero__bio">
@@ -64,20 +68,20 @@ description: "Jarrid Rector-Brooks — PhD student at Mila / Université de Mont
 
   <div class="focus-grid">
     <article class="focus reveal">
+      <h3>Post-training as inference</h3>
+      <p>Adapting pretrained diffusion and language models to rewards as exact sampling of reward-tilted distributions, not just mode-seeking (DDPP, RTB).</p>
+    </article>
+    <article class="focus reveal">
+      <h3>Sampling &amp; amortized inference</h3>
+      <p>Neural samplers for unnormalized densities — Boltzmann distributions and Bayesian posteriors — that find rare modes and get their probabilities right (iDEM, diffusion samplers).</p>
+    </article>
+    <article class="focus reveal">
       <h3>Efficient generative models</h3>
-      <p>Flow matching, diffusion, and discrete diffusion models designed to be cheaper to train and faster at inference time.</p>
+      <p>Flow matching, diffusion, and discrete diffusion models built for fast generation, usable likelihoods, and cheap adaptation (OT-CFM, PAPL, P2).</p>
     </article>
     <article class="focus reveal">
-      <h3>Steering &amp; control</h3>
-      <p>Guiding pretrained models toward the objectives we care about — controllable, reward-driven generation framed as probabilistic inference (DDPP).</p>
-    </article>
-    <article class="focus reveal">
-      <h3>Sampling &amp; inference</h3>
-      <p>Drawing samples from unnormalized, Boltzmann-like densities with neural samplers and amortized inference (iDEM).</p>
-    </article>
-    <article class="focus reveal">
-      <h3>Protein &amp; molecular design</h3>
-      <p>Multimodal models that co-design protein sequence and structure for the <em>de novo</em> design of proteins, enzymes, and molecules (DISCO, FoldFlow).</p>
+      <h3>Experimentally validated molecular design</h3>
+      <p>Models that co-design protein sequence and structure for the <em>de novo</em> design of proteins, enzymes, and binders (DISCO, FoldFlow).</p>
     </article>
   </div>
 </section>
@@ -88,7 +92,7 @@ description: "Jarrid Rector-Brooks — PhD student at Mila / Université de Mont
     <span class="section__kicker">02 — Selected work</span>
     <h2 class="section__title">Publications</h2>
     <p class="section__sub">
-      This is probably out of date! For the most up-to-date list, see my
+      For a complete list, see my
       <a href="{{ site.scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>.
     </p>
   </div>
