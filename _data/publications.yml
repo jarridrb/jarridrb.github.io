@@ -1,7 +1,9 @@
 # Publications, newest first. Deduplicated from a Google Scholar export
 # (canonical venue chosen where preprint + proceedings both appear).
 # `me` (Jarrid Rector-Brooks) is highlighted automatically; `acronym`
-# drives the gradient thumbnail tile.
+# drives the gradient thumbnail tile. `selected: true` moves a paper into
+# the "Selected publications" block, where its `summary` and optional
+# `image` (a figure under /images/pubs/, with `image_alt`) show.
 
 # ---------------------------------- 2026 ----------------------------------
 - title: "General Multimodal Protein Design Enables DNA-Encoding of Chemistry"
@@ -9,11 +11,15 @@
   venue: "arXiv"
   year: 2026
   acronym: "DISCO"
+  image: "/images/pubs/disco.png"
+  image_alt: "DISCO overview: multimodal diffusion with inference steering, applied to new-to-nature enzyme catalysis and binder design"
+  selected: true
+  summary: "Coupled sequence–structure diffusion with multimodal Feynman–Kac steering. Designed highly active de novo enzymes for new-to-nature reactions without the need for catalytic motifs."
   note: "*Equal contribution. †Corresponding author"
   links:
     - { label: "arXiv", url: "https://arxiv.org/abs/2604.05181" }
 
-- title: "Planner-Aware Path Learning in Diffusion Language Model Training"
+- title: "Planner Aware Path Learning in Diffusion Language Models Training"
   authors: "Fred Zhangzhi Peng*, Zachary Bezemek*, Jarrid Rector-Brooks, Shuibai Zhang, Anru R. Zhang, Michael Bronstein, Alexander Tong, Avishek Joey Bose"
   venue: "ICLR (Oral)"
   year: 2026
@@ -48,10 +54,14 @@
 
 # ---------------------------------- 2025 ----------------------------------
 - title: "Steering Masked Discrete Diffusion Models via Discrete Denoising Posterior Prediction"
-  authors: "Jarrid Rector-Brooks, Mohsin Hasan, Zhangzhi Peng, Zachary Quinn, Cheng-Hao Liu, Sarthak Mittal, Nouha Dziri, Michael Bronstein, Yoshua Bengio, Pranam Chatterjee"
+  authors: "Jarrid Rector-Brooks, Mohsin Hasan, Zhangzhi Peng, Zachary Quinn, Cheng-Hao Liu, Sarthak Mittal, Nouha Dziri, Michael Bronstein, Yoshua Bengio, Pranam Chatterjee, Alexander Tong, Avishek Joey Bose"
   venue: "ICLR"
   year: 2025
   acronym: "DDPP"
+  image: "/images/pubs/ddpp.png"
+  image_alt: "Protein gel showing expression of DDPP-designed proteins, next to two designed beta-sheet structures"
+  selected: true
+  summary: "Casts reward steering of pretrained masked diffusion models as sampling from a Bayesian posterior, with simulation-free training objectives. Tested on images, text, and protein sequences, including wet-lab validation."
   links:
     - { label: "arXiv", url: "https://arxiv.org/abs/2410.08134" }
 
@@ -86,6 +96,10 @@
   venue: "ICML"
   year: 2024
   acronym: "iDEM"
+  image: "/images/pubs/idem.png"
+  image_alt: "iDEM training loop: a simulation-based outer loop fills a replay buffer and a simulation-free inner loop trains the diffusion sampler"
+  selected: true
+  summary: "A simulation-free diffusion sampler trained from only an energy function and its gradient, with no data. The first such method to scale to the 55-particle Lennard-Jones system."
   note: "*Equal contribution"
   links:
     - { label: "arXiv", url: "https://arxiv.org/abs/2402.06121" }

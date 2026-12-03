@@ -20,29 +20,29 @@ description: "Jarrid Rector-Brooks develops algorithms for training, adapting, a
       <p class="hero__bio">
         I am a PhD student at <a href="https://mila.quebec">Mila</a> and the
         <a href="https://www.umontreal.ca/">Université de Montréal</a>, supervised by
-        <a href="https://yoshuabengio.org">Yoshua Bengio</a>, winner of the 2018 A.M. Turing Award.
-        I’m currently a visiting researcher in the lab of
-        <a href="http://fhalab.caltech.edu/">Frances Arnold</a>, winner of the 2018 Nobel Prize in Chemistry, at
+        <a href="https://yoshuabengio.org">Yoshua Bengio</a>.
+        I’m currently a visiting researcher in
+        <a href="http://fhalab.caltech.edu/">Frances Arnold</a>’s lab at
         <a href="https://www.caltech.edu/">Caltech</a>.
       </p>
       <p class="hero__bio">
-        I work on algorithms for training, adapting, and sampling from generative models in both discrete
-        and continuous spaces — especially RL post-training viewed as probabilistic inference. Much of my work
-        applies these methods to protein and molecular design, with designs tested in the lab.
+      I develop algorithms for generative modeling, RL post-training, and high-dimensional probabilistic sampling. Grounded in wet-lab validation, my work brings these methods to <em>de novo</em> protein and enzyme design with the goal of making biomolecular function programmable.
       </p>
       <p class="hero__bio">
         During my PhD I co-founded <a href="https://www.dreamfold.ai/">Dreamfold</a>, a drug discovery startup,
-        where as Chief Scientific Officer I directed design research and experimental campaigns. I also
+        where as Chief Scientific Officer I directed design research and experimental campaigns and we
+        built and released the FoldFlow protein generative models. I also
         co-founded the GEM workshop on biomolecular design. I studied computer science at the
         <a href="https://umich.edu/">University of Michigan</a> during undergrad.
       </p>
-      <p class="hero__bio">
-        If you’re interested in working together, feel free to reach out by
-        <a href="mailto:{{ site.email }}">email</a>.
+      <p class="hero__bio hero__market">
+        <strong>I am on the 2026–2027 academic job market for tenure-track faculty positions.</strong>
+        Feel free to reach out by <a href="mailto:{{ site.email }}">email</a>.
       </p>
 
       <div class="hero__actions">
-        <a class="btn btn--primary" href="{{ site.scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn btn--primary" href="{{ site.cv_path | relative_url }}" target="_blank" rel="noopener">CV</a>
+        <a class="btn" href="{{ site.scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>
         <a class="btn" href="https://github.com/{{ site.github_user }}" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="mailto:{{ site.email }}">Email</a>
@@ -69,15 +69,15 @@ description: "Jarrid Rector-Brooks develops algorithms for training, adapting, a
   <div class="focus-grid">
     <article class="focus reveal">
       <h3>Post-training as inference</h3>
-      <p>Adapting pretrained diffusion and language models to rewards as exact sampling of reward-tilted distributions, not just mode-seeking (DDPP, RTB).</p>
+      <p>Adapting pretrained diffusion and language models to rewards as exact sampling of reward-tilted distributions, not just mode-seeking (DDPP).</p>
     </article>
     <article class="focus reveal">
       <h3>Sampling &amp; amortized inference</h3>
-      <p>Neural samplers for unnormalized densities — Boltzmann distributions and Bayesian posteriors — that find rare modes and get their probabilities right (iDEM, diffusion samplers).</p>
+      <p>Neural samplers for unnormalized densities — Boltzmann distributions and Bayesian posteriors — that find rare modes and get their probabilities right (iDEM).</p>
     </article>
     <article class="focus reveal">
       <h3>Efficient generative models</h3>
-      <p>Flow matching, diffusion, and discrete diffusion models built for fast generation, usable likelihoods, and cheap adaptation (OT-CFM, PAPL, P2).</p>
+      <p>Flow matching, diffusion, and discrete diffusion models built for fast generation, usable likelihoods, and cheap adaptation.</p>
     </article>
     <article class="focus reveal">
       <h3>Experimentally validated molecular design</h3>
@@ -89,7 +89,7 @@ description: "Jarrid Rector-Brooks develops algorithms for training, adapting, a
 <!-- ======================== PUBLICATIONS ======================== -->
 <section class="section" id="publications">
   <div class="section__head reveal">
-    <span class="section__kicker">02 — Selected work</span>
+    <span class="section__kicker">02 — Papers</span>
     <h2 class="section__title">Publications</h2>
     <p class="section__sub">
       For a complete list, see my
@@ -97,27 +97,20 @@ description: "Jarrid Rector-Brooks develops algorithms for training, adapting, a
     </p>
   </div>
 
+  <h3 class="pub-group reveal">Selected publications</h3>
+  <div class="pub-list pub-list--lead">
+    {% for pub in site.data.publications %}{% if pub.selected %}
+    {% assign angle = forloop.index0 | times: 27 | plus: 115 %}
+    {% include pub.html pub=pub angle=angle lead=true %}
+    {% endif %}{% endfor %}
+  </div>
+
+  <h3 class="pub-group reveal">Other publications</h3>
   <div class="pub-list">
-    {% for pub in site.data.publications %}
-    <article class="pub reveal">
-      <div class="pub__thumb" style="--angle: {{ forloop.index0 | times: 27 | plus: 115 }}deg;">
-        <span class="pub__acr">{{ pub.acronym }}</span>
-      </div>
-      <div class="pub__body">
-        <h3 class="pub__title">{{ pub.title }}</h3>
-        <p class="pub__authors">{{ pub.authors | escape | replace: 'Jarrid Rector-Brooks', '<strong class="me">Jarrid Rector-Brooks</strong>' }}</p>
-        <div class="pub__meta">
-          <span class="pub__venue">{{ pub.venue }} · {{ pub.year }}</span>
-          {% if pub.note %}<span class="pub__note">{{ pub.note }}</span>{% endif %}
-        </div>
-        {% if pub.links and pub.links.size > 0 %}
-        <div class="pub__links">
-          {% for l in pub.links %}<a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
-        </div>
-        {% endif %}
-      </div>
-    </article>
-    {% endfor %}
+    {% for pub in site.data.publications %}{% unless pub.selected %}
+    {% assign angle = forloop.index0 | times: 27 | plus: 115 %}
+    {% include pub.html pub=pub angle=angle %}
+    {% endunless %}{% endfor %}
   </div>
 </section>
 

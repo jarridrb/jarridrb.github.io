@@ -1,0 +1,26 @@
+{% comment %} One publication card. Params: pub, angle, lead (optional). {% endcomment %}
+<article class="pub{% if include.lead %} pub--lead{% endif %} reveal">
+  {% if include.lead and include.pub.image %}
+  <div class="pub__thumb pub__thumb--img">
+    <img src="{{ include.pub.image | relative_url }}" alt="{{ include.pub.image_alt | escape }}" loading="lazy">
+  </div>
+  {% else %}
+  <div class="pub__thumb" style="--angle: {{ include.angle }}deg;">
+    <span class="pub__acr">{{ include.pub.acronym }}</span>
+  </div>
+  {% endif %}
+  <div class="pub__body">
+    <h3 class="pub__title">{% if include.lead and include.pub.image %}<span class="pub__tag">{{ include.pub.acronym }}</span> {% endif %}{{ include.pub.title }}</h3>
+    {% if include.lead and include.pub.summary %}<p class="pub__summary">{{ include.pub.summary }}</p>{% endif %}
+    <p class="pub__authors">{{ include.pub.authors | escape | replace: 'Jarrid Rector-Brooks', '<strong class="me">Jarrid Rector-Brooks</strong>' }}</p>
+    <div class="pub__meta">
+      <span class="pub__venue">{{ include.pub.venue }} · {{ include.pub.year }}</span>
+      {% if include.pub.note %}<span class="pub__note">{{ include.pub.note }}</span>{% endif %}
+    </div>
+    {% if include.pub.links and include.pub.links.size > 0 %}
+    <div class="pub__links">
+      {% for l in include.pub.links %}<a class="chip" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>

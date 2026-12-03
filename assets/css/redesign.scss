@@ -250,6 +250,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
   margin: 0 0 16px;
   font-size: 16.5px;
 }
+.hero__market strong { color: var(--ink); font-weight: 600; }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -444,6 +445,52 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 .pub__note { font-size: 13px; color: var(--text-mute); font-style: italic; }
 
 .pub__links { display: flex; flex-wrap: wrap; gap: 9px; }
+
+// Selected-publications block: same card, with a figure, a takeaway line
+// and an accent edge.
+.pub-group {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin: 0 0 14px;
+}
+.pub-list--lead { margin-bottom: 44px; }
+.pub--lead { border-color: var(--border-2); box-shadow: inset 3px 0 0 var(--ink), var(--shadow); }
+.pub--lead:hover { box-shadow: inset 3px 0 0 var(--ink), var(--shadow-lg); }
+.pub__summary { color: var(--text); font-size: 15.5px; line-height: 1.5; margin: 0 0 10px; }
+.pub--lead { grid-template-columns: 250px 1fr; align-items: start; }
+.pub__thumb--img {
+  aspect-ratio: 7 / 4;
+  padding: 6px;
+  background: #fff;
+}
+.pub__thumb--img::after { display: none; }
+// Acronym badge for cards whose tile is a figure rather than the acronym.
+.pub__tag {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-right: 6px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  color: #f3ece0;
+  background: hsl(38, 11%, 26%);
+}
+.pub__thumb--img img {
+  /* Absolute so the box, not the image, sets the height (the thumb is a grid). */
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
+}
 .chip {
   display: inline-flex;
   align-items: center;
@@ -534,5 +581,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
   .site-nav__links li:not(:last-child) { display: none; }
   .pub { grid-template-columns: 1fr; }
   .pub__thumb { width: 84px; aspect-ratio: 1; }
+  .pub--lead { grid-template-columns: 1fr; }
+  .pub__thumb--img { width: 100%; max-width: 340px; aspect-ratio: 7 / 4; }
   .section { padding-top: 64px; }
 }
